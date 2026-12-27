@@ -29,3 +29,7 @@ All notable project changes are recorded here. Entries describe delivered code o
 - MediaProjection screen understanding.
 - Quick Settings tile, widget, notification controls, or overlay.
 - Release signing and in-app updates.
+
+### CI maintenance
+- Identified why the first Android CI run failed before compilation: setup-android v3 attempted to install the removed `tools` SDK package.
+- Upgraded the workflow to setup-android v4; the retry must still be verified.
