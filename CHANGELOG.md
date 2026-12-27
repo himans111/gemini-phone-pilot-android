@@ -38,3 +38,7 @@ All notable project changes are recorded here. Entries describe delivered code o
 - Compose 1.12.1 Android artifacts require compileSdk API 37.
 - Raised compileSdk to 37 while retaining targetSdk 36 for Android 16 runtime behavior; CI installs both SDK platforms.
 - Retry build result is pending.
+
+### Kotlin compile correction
+- Removed the invalid explicit import for Compose `Modifier.weight`; Row/Column scope receivers provide the extension.
+- Awaiting the next CI run to verify full compilation.
