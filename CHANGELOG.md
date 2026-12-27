@@ -42,3 +42,7 @@ All notable project changes are recorded here. Entries describe delivered code o
 ### Kotlin compile correction
 - Removed the invalid explicit import for Compose `Modifier.weight`; Row/Column scope receivers provide the extension.
 - Awaiting the next CI run to verify full compilation.
+
+### CI workflow definition
+- Simplified an Android SDK installation step name to avoid ambiguous YAML scalar punctuation.
+- Awaiting confirmation that a new Actions run creates its build job successfully.
