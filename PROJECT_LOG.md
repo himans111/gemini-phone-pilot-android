@@ -287,3 +287,39 @@ This entry is intentionally marked pending until GitHub reports the job's final 
 - Unit-test + lint step: IN PROGRESS at the time this entry was recorded.
 - APK assembly, signature verification, checksum generation, and upload: NOT YET REACHED.
 - Final conclusion: PENDING.
+
+### 2026-12-27 — CI run #36: verified debug APK and test report uploaded
+
+**Final result**
+- Run #36 ID: `52081944361`.
+- Job ID: `161040558325`.
+- Workflow commit: `6cfdb4aa9482622baf3729bb8521adacb1404584`.
+- Final workflow job conclusion: **SUCCESS**. All workflow steps passed.
+
+**Verification evidence**
+- Android SDK / JDK 17 / Gradle setup: PASS.
+- Unit tests and lint: PASS.
+- Debug APK assembly: PASS.
+- Android `apksigner verify --verbose --print-certs`: PASS.
+- SHA-256 checksum generation: PASS.
+- Artifact and test report upload: PASS.
+- Downloaded artifact archive and verified it opens.
+- Confirmed JUnit XML contains 3 tests, 0 failures, 0 errors, 0 skipped.
+- Independently checked the APK against the included checksum: PASS.
+
+**Artifact**
+- Name: `Gemini-Phone-Pilot-debug`.
+- GitHub artifact ID: `17965200642`.
+- Artifact ZIP size: 15,947,794 bytes.
+- Extracted APK size: 16,469,986 bytes.
+- APK SHA-256: `1e8c863dae623f307c8aaebf1aa6600a8489a99b6fc655555104efbcaa2b7e80`.
+- GitHub artifact expiry: 2027-01-10 08:33:41 UTC.
+- Variant: debug; debug signing verified by Android apksigner.
+
+**Remaining quality gates**
+- APK install and first-launch test on an Android 16 phone: not performed by CI.
+- Emulator test: not performed.
+- API request using user's own Gemini key: not performed.
+- Gemini Live audio, AccessibilityService phone actions, MediaProjection screen understanding, and action orchestration: future milestones, not in this APK.
+
+The artifact and supporting evidence are now available for device-side acceptance testing.
