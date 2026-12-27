@@ -195,3 +195,32 @@ This file is the chronological source of truth for project work. Every meaningfu
 **Next verification**
 - Inspect the preview-channel package list in the next run.
 - Install the exact package identifier returned by SDK Manager, or pin a Compose BOM compatible with stable API 36 if the preview package cannot be installed in CI.
+
+### 2026-12-27 — CI run #34: unit tests/lint pass; second APK metadata collision
+
+**Verified**
+- Android SDK setup, Android 16 platform installation, preview package discovery, and Gradle setup: PASS.
+- `:app:testDebugUnitTest` and `:app:lintDebug`: PASS in run #34.
+- The JUnit suite is now present in source (three policy tests), unlike run #29 where the test task reported NO-SOURCE. The run #34 task succeeded with those sources included.
+- APK assembly advanced to `:app:mergeDebugJavaResource`.
+
+**Remaining packaging failure**
+- A second duplicate resource was reported: `META-INF/DEPENDENCIES`.
+- Inputs: `org.apache.httpcomponents:httpclient:4.5.14` and `org.apache.httpcomponents:httpcore:4.4.16`.
+- The earlier `META-INF/INDEX.LIST` collision was no longer reported in this run, indicating the first exclusion addressed that collision.
+
+**Correction committed**
+- Added `META-INF/DEPENDENCIES` to the Gradle packaging resource exclusions.
+- Source commit: `96bc322339b0554a4c9d8783bec741177f995427`.
+
+**Verification**
+- Run #34 ID: `52081423107`, job `161038857013`.
+- Unit-test/lint step: PASS.
+- Assemble debug APK: FAIL at `:app:mergeDebugJavaResource` due to duplicate `META-INF/DEPENDENCIES`.
+- APK upload: SKIPPED; no APK artifact from run #34.
+- New packaging correction: committed; CI retest pending.
+
+**Next actions**
+1. Verify both duplicate-resource exclusions in the next assemble run.
+2. If APK assembles, verify upload artifact and test install/launch on emulator/device where available.
+3. Continue with Gemini Live, tool calling integrated with action policy, accessibility/screen understanding, and permission lifecycle.
