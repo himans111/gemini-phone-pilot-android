@@ -70,3 +70,7 @@ All notable project changes are recorded here. Entries describe delivered code o
 - Added CI APK signature verification using Android `apksigner`.
 - Added SHA-256 checksum generation and JUnit XML report upload.
 - Workflow commit `6cfdb4aa9482622baf3729bb8521adacb1404584`; verification pending.
+
+### APK verification workflow
+- Added Android `apksigner` verification, SHA-256 checksum generation, and JUnit XML results to the Actions artifact.
+- Run #36 is in progress; this additional verification is not yet confirmed.
