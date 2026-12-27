@@ -156,3 +156,12 @@ Workflow commit `6cfdb4aa9482622baf3729bb8521adacb1404584` adds Android `apksign
 | RELEASE-001 | No release signing configuration | Open |
 | DEVICE-001 | No emulator/physical-device install and launch test | Open |
 | FEATURE-001 | Gemini Live streaming, AccessibilityService actions, MediaProjection and UI observation not yet implemented | Open |
+
+## CI run #36 — signature and checksum verification (in progress)
+
+- Run ID: `52081944361`; job ID: `161040558325`.
+- Workflow commit: `6cfdb4aa9482622baf3729bb8521adacb1404584`.
+- SDK setup, Android 16 platform/Build Tools, Gradle setup: PASS.
+- Unit-test + lint: IN PROGRESS at last observation.
+- APK assembly, `apksigner`, checksum generation, and upload: PENDING.
+- Do not treat signature verification as passed until the step reports success.
