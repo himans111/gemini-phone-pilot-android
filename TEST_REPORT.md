@@ -165,3 +165,56 @@ Workflow commit `6cfdb4aa9482622baf3729bb8521adacb1404584` adds Android `apksign
 - Unit-test + lint: IN PROGRESS at last observation.
 - APK assembly, `apksigner`, checksum generation, and upload: PENDING.
 - Do not treat signature verification as passed until the step reports success.
+
+## CI run #36 — verified debug APK (SUCCESS)
+
+- Run ID: `52081944361`
+- Job ID: `161040558325`
+- Final conclusion: **SUCCESS**; every workflow step completed successfully.
+
+| Verification | Result | Evidence |
+|---|---|---|
+| Android/JDK/Gradle setup | PASS | Run #36 job steps |
+| JUnit tests | PASS | XML report: 3 tests, 0 failures, 0 errors, 0 skipped |
+| Android lint | PASS | `:app:lintDebug` completed |
+| Debug APK assembly | PASS | `:app:assembleDebug` completed |
+| APK signature | PASS | `apksigner verify --verbose --print-certs` completed |
+| SHA-256 generation | PASS | APK checksum file included |
+| Artifact upload | PASS | GitHub artifact ID `17965200642` |
+| Local checksum verification | PASS | `sha256sum -c app-debug.apk.sha256` |
+
+### Verified artifact details
+
+- Name: `Gemini-Phone-Pilot-debug`
+- Artifact ID: `17965200642`
+- ZIP size: 15,947,794 bytes.
+- APK size: 16,469,986 bytes.
+- APK SHA-256: `1e8c863dae623f307c8aaebf1aa6600a8489a99b6fc655555104efbcaa2b7e80`.
+- Artifact expires: 2027-01-10 08:33:41 UTC.
+- Build variant: **debug**, with debug signing verified by `apksigner`.
+
+### JUnit report
+
+File: `TEST-app.geminiphonepilot.mobile.core.DeviceActionPolicyTest.xml`
+
+- `tests="3"`
+- `failures="0"`
+- `errors="0"`
+- `skipped="0"`
+
+Executed test methods:
+1. `lowRiskNavigationAndInspectionAreAllowed`
+2. `externallyVisibleOrDestructiveActionsRequireConfirmation`
+3. `authenticationSecretsAndLockScreenBypassAreBlocked`
+
+### Not yet tested
+
+- Emulator installation and launch.
+- Physical Android 16 phone installation and launch.
+- Gemini network request with a user-owned API key.
+- Any phone-control, screen-capture, or continuous Gemini Live feature; these are not present in this first debug build.
+- Release APK signing with a private release keystore and GitHub secrets.
+
+## Current status
+
+A debug APK has been built, debug signature verified, checksum verified locally, and test report uploaded. This is not yet a release APK and is not yet a device-tested app.
