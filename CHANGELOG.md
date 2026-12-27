@@ -59,3 +59,14 @@ All notable project changes are recorded here. Entries describe delivered code o
 ### CI run #35
 - Started verification of the second duplicate metadata exclusion (`META-INF/DEPENDENCIES`) in addition to `INDEX.LIST`.
 - CI run #35 setup and Gradle configuration succeeded; test/lint is running; APK artifact not yet confirmed.
+
+### First successful debug APK — 2026-12-27
+- CI run #35 passed unit-test task, lint, debug APK assembly, and artifact upload.
+- Debug artifact ID: `17965340394`; extracted APK size 16,469,986 bytes.
+- Added Gradle excludes for duplicate `META-INF/INDEX.LIST` and `META-INF/DEPENDENCIES`.
+- APK is a debug build. Device installation and launch remain untested.
+
+### Verification hardening
+- Added CI APK signature verification using Android `apksigner`.
+- Added SHA-256 checksum generation and JUnit XML report upload.
+- Workflow commit `6cfdb4aa9482622baf3729bb8521adacb1404584`; verification pending.
