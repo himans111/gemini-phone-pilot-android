@@ -173,3 +173,25 @@ This file is the chronological source of truth for project work. Every meaningfu
 **Verification status**
 - The workflow file has been corrected and committed.
 - The suspected YAML parsing cause is not yet confirmed; the next GitHub Actions run must show an actual job and reach the SDK/build steps before this is closed.
+
+### 2026-12-27 — CI defect CI-004: Android 17 preview package identifier
+
+**Observed failure**
+- CI run #25 reached Android SDK installation after setup.
+- The command failed with `Warning: Failed to find package 'platforms;android-37'`.
+- Official Android 17 setup documentation currently labels the SDK as **Android Cinnamon Bun Preview** and instructs installation through the preview section of SDK Manager. The stable-channel package identifier cannot be assumed to be `platforms;android-37`.
+
+**Correction / diagnostic**
+- Kept installation of stable Android 16 API 36 platform and Build Tools 36.0.0.
+- Added an explicit SDK Manager preview-channel inventory step (`sdkmanager --list --channel=3`) to print platform package identifiers and identify the actual Android 17 preview package name before selecting an install command.
+- This diagnostic step is allowed to complete even if grep finds no match; the printed list will be used to determine the next correction.
+
+**Evidence**
+- CI run #25: `52080891800`, job `161037115417`.
+- Failure step: `Install Android SDK platforms API 36 and API 37`.
+- Diagnostic: `Failed to find package 'platforms;android-37'`.
+- Official Android 17 SDK setup guide identifies the Android Cinnamon Bun Preview SDK and Build Tools 37.
+
+**Next verification**
+- Inspect the preview-channel package list in the next run.
+- Install the exact package identifier returned by SDK Manager, or pin a Compose BOM compatible with stable API 36 if the preview package cannot be installed in CI.
