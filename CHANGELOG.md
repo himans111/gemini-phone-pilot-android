@@ -33,3 +33,8 @@ All notable project changes are recorded here. Entries describe delivered code o
 ### CI maintenance
 - Identified why the first Android CI run failed before compilation: setup-android v3 attempted to install the removed `tools` SDK package.
 - Upgraded the workflow to setup-android v4; the retry must still be verified.
+
+### Build compatibility fix
+- Compose 1.12.1 Android artifacts require compileSdk API 37.
+- Raised compileSdk to 37 while retaining targetSdk 36 for Android 16 runtime behavior; CI installs both SDK platforms.
+- Retry build result is pending.
