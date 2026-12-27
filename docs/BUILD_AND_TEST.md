@@ -4,7 +4,7 @@
 - JDK: 17
 - Android Gradle Plugin: 9.4.0
 - Gradle: 9.6.0
-- Android compile SDK: 37; target SDK: 36 (Android 16). CI installs both platforms 36 and 37.
+- Android compile SDK: 37; target SDK: 36 (Android 16). CI installs platform 36 and discovers the Android 17 preview platform from SDK Manager's preview channel before selecting its package ID.
 - Minimum SDK: 26
 - Google Gen AI Kotlin SDK: 2.7.0
 - Compose BOM: 2026.09.00
