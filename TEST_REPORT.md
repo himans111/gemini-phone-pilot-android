@@ -108,3 +108,14 @@ No APK may be described as "working" or "tested" until the relevant checks above
 | CI-005 | 2026-12-27 | Duplicate META-INF/INDEX.LIST from Google Auth jars | APK packaging | Exclusion added | Run #29 log; first exclusion in commit e9f98f8 |
 | CI-006 | 2026-12-27 | Duplicate META-INF/DEPENDENCIES from Apache HttpClient/HttpCore | APK packaging | Exclusion added; retest pending | Run #34 log; exclusion in commit 96bc322 |
 | TEST-001 | 2026-12-27 | Unit-test task initially had no source | Quality gap | Three tests added and run task passed in #34 | `DeviceActionPolicyTest.kt` |
+
+## CI run #35 — duplicate metadata packaging retest (in progress)
+
+- Run ID: `52081632983`
+- Job ID: `161039586016`
+- Source commit: `96bc322339b0554a4c9d8783bec741177f995427`
+- SDK setup, Android 16 platform/Build Tools, preview-channel inventory, Gradle 9.6.0 setup: PASS.
+- Unit-test + lint step: IN PROGRESS when last checked.
+- APK assembly: NOT YET REACHED.
+- Artifact upload: NOT YET REACHED.
+- Final build status: PENDING. Do not claim the APK is available until the artifact is listed.
