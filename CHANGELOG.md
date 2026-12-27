@@ -55,3 +55,7 @@ All notable project changes are recorded here. Entries describe delivered code o
 - Added and ran three device-action policy unit tests; unit-test and lint steps passed in CI run #34.
 - APK packaging revealed a duplicate Apache HTTP `META-INF/DEPENDENCIES` resource after the earlier `INDEX.LIST` collision was excluded.
 - Added `META-INF/DEPENDENCIES` to packaging exclusions. Retest pending.
+
+### CI run #35
+- Started verification of the second duplicate metadata exclusion (`META-INF/DEPENDENCIES`) in addition to `INDEX.LIST`.
+- CI run #35 setup and Gradle configuration succeeded; test/lint is running; APK artifact not yet confirmed.
