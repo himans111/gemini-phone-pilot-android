@@ -14,10 +14,10 @@ This report distinguishes code review, automated build, unit tests, emulator tes
 | Gemini Kotlin SDK adapter | IMPLEMENTED — API call not tested | Official SDK 2.7.0 dependency and adapter committed |
 | Speech input / TTS | IMPLEMENTED — device test pending | Android system speech intent and TTS committed |
 | GitHub Actions workflow | PASS — workflow triggered | Android CI run #2 |
-| Gradle/Kotlin compilation | IN PROGRESS | Awaiting CI result |
+| Gradle/Kotlin compilation | NOT RUN | CI run #2 failed in Android SDK setup before Gradle started |
 | Unit tests | NOT VERIFIED | No meaningful unit-test suite added yet |
-| Android lint | IN PROGRESS | Awaiting CI result |
-| Debug APK assembly | IN PROGRESS | Awaiting CI result |
+| Android lint | NOT RUN | CI run #2 failed before Gradle started |
+| Debug APK assembly | NOT RUN | CI run #2 failed before Gradle started |
 | APK artifact download/install | NOT RUN | Depends on successful CI artifact |
 | Gemini request with user's key | NOT RUN | User must provide API key locally inside the app |
 | Emulator / Android 16 physical-device test | NOT RUN | No device session available |
@@ -29,8 +29,9 @@ This report distinguishes code review, automated build, unit tests, emulator tes
 - Run number: 2
 - Run ID: 52080271770
 - Source commit: `af42bfcf2d128bde56477a77c5751eebe8768b8c`
-- Latest observed state: job setup/checkout/JDK setup passed; Android SDK setup was in progress.
-- Final conclusion: pending. Do not call this build successful until GitHub reports success and the APK artifact is present.
+- Final state: **FAILURE** at `Set up Android SDK`; diagnostic `Failed to find package 'tools'`.
+- Gradle did not start, so this run provides no evidence about Kotlin compilation, lint, or APK assembly.
+- Root cause recorded as CI-001; workflow updated to Android setup action v4. A new run must verify the correction.
 
 ## Defect register
 
@@ -49,3 +50,10 @@ This report distinguishes code review, automated build, unit tests, emulator tes
 ## Release gate
 
 No APK may be described as "working" or "tested" until the relevant checks above have actual evidence. If physical-device testing cannot be performed from the available environment, state that clearly and provide the user with a device-test checklist.
+
+## Defect register (updated)
+
+| ID | Date | Defect | Severity | Status | Fix / Evidence |
+|---|---|---|---|---|---|
+| BASE-001 | 2026-12-27 | Repository initially had no Android/Gradle project | Blocking | Resolved in source | Android project scaffold committed |
+| CI-001 | 2026-12-27 | Android SDK setup action requested removed `tools` package | Blocking CI | Fixed in workflow; retest pending | Upgrade setup-android v3 → v4; run #2 log confirmed root cause |
