@@ -46,3 +46,7 @@ All notable project changes are recorded here. Entries describe delivered code o
 ### CI workflow definition
 - Simplified an Android SDK installation step name to avoid ambiguous YAML scalar punctuation.
 - Awaiting confirmation that a new Actions run creates its build job successfully.
+
+### SDK installation diagnostics
+- Split stable Android 16 SDK installation from Android 17 preview package discovery.
+- Added preview-channel package inventory to CI to avoid guessing SDK Manager identifiers.
