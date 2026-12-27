@@ -50,3 +50,8 @@ All notable project changes are recorded here. Entries describe delivered code o
 ### SDK installation diagnostics
 - Split stable Android 16 SDK installation from Android 17 preview package discovery.
 - Added preview-channel package inventory to CI to avoid guessing SDK Manager identifiers.
+
+### CI run #34 and packaging correction
+- Added and ran three device-action policy unit tests; unit-test and lint steps passed in CI run #34.
+- APK packaging revealed a duplicate Apache HTTP `META-INF/DEPENDENCIES` resource after the earlier `INDEX.LIST` collision was excluded.
+- Added `META-INF/DEPENDENCIES` to packaging exclusions. Retest pending.
