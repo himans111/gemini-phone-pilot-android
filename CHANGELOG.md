@@ -1,20 +1,31 @@
 # Changelog
 
-All notable project changes are recorded here. This file tracks delivered changes, not merely plans.
+All notable project changes are recorded here. Entries describe delivered code or documentation, not future intentions.
 
-## [Unreleased]
+## [0.1.0-foundation] — 2026-12-27
 
-### Documentation
-- Started the professional activity log, architecture decision register, and test report.
-- Recorded initial repository inspection and security findings.
+### Added
+- Native Kotlin / Jetpack Compose Android project scaffold.
+- Initial Gemini Phone Pilot conversation interface.
+- Official Google Gen AI Kotlin SDK text-response adapter.
+- Android Keystore-backed AES/GCM encryption for user-entered API key storage.
+- Hindi-first system speech-recognition input.
+- Optional TextToSpeech playback.
+- Android manifest, app theme, Gradle configuration, and build guide.
+- GitHub Actions CI workflow for unit-test task, lint, debug APK build, and artifact upload.
+- Professional project activity, decisions, security, changelog, and test records.
 
-### Project status
-- Android source project: not yet created.
-- App implementation: not yet started.
-- CI build: not yet configured.
-- APK: not yet built or tested.
+### Security
+- No API key or signing secret is stored in source control.
+- Repository Public status is recorded; runtime credential is user-supplied.
+- App documentation explains that Android Keystore protects data at rest but does not make a long-lived client-side API key impossible to extract.
 
----
+### Verification
+- CI run #2 was started and observed in progress. Compilation, lint, and APK artifact results remain pending until GitHub Actions reports its final status.
 
-## Changelog policy
-For each entry, state the date, user-visible or engineering change, affected areas, verification performed, and known limitations. Never label an untested change as verified.
+### Not included in this milestone
+- Gemini Live streaming / barge-in.
+- Accessibility-based phone control.
+- MediaProjection screen understanding.
+- Quick Settings tile, widget, notification controls, or overlay.
+- Release signing and in-app updates.
