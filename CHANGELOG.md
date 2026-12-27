@@ -74,3 +74,10 @@ All notable project changes are recorded here. Entries describe delivered code o
 ### APK verification workflow
 - Added Android `apksigner` verification, SHA-256 checksum generation, and JUnit XML results to the Actions artifact.
 - Run #36 is in progress; this additional verification is not yet confirmed.
+
+### Verified debug build — CI run #36
+- Android apksigner verification passed.
+- SHA-256 checksum generated and independently checked.
+- JUnit XML report uploaded: 3 tests, 0 failures.
+- Debug APK and evidence artifact uploaded successfully (artifact ID `17965200642`).
+- APK/device acceptance testing and production release signing remain open.
