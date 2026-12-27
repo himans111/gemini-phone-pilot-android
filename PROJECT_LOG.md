@@ -224,3 +224,19 @@ This file is the chronological source of truth for project work. Every meaningfu
 1. Verify both duplicate-resource exclusions in the next assemble run.
 2. If APK assembles, verify upload artifact and test install/launch on emulator/device where available.
 3. Continue with Gemini Live, tool calling integrated with action policy, accessibility/screen understanding, and permission lifecycle.
+
+### 2026-12-27 — CI run #35: duplicate dependency metadata exclusion retest
+
+**Correction under test**
+- Added `META-INF/DEPENDENCIES` to the existing packaging exclusions for `AL2.0`, `LGPL2.1`, and `INDEX.LIST`.
+- Source commit: `96bc322339b0554a4c9d8783bec741177f995427`.
+
+**Current observed state**
+- GitHub Actions run #35 ID: `52081632983`.
+- Job ID: `161039586016`.
+- Setup, checkout, JDK 17, Android SDK setup, Android 16 platform/Build Tools install, preview SDK listing, and Gradle 9.6.0 setup: PASS.
+- Unit-test + lint step: IN PROGRESS at the time this record was updated.
+- APK assembly and artifact upload: NOT YET REACHED.
+- Final conclusion: PENDING. No artifact has yet been confirmed.
+
+This entry is intentionally marked pending until GitHub reports the job's final result.
