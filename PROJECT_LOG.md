@@ -142,3 +142,20 @@ This file is the chronological source of truth for project work. Every meaningfu
 **Next verification**
 - Re-run CI to verify the SDK 37 package installs.
 - Then inspect Kotlin compilation, lint, and debug APK assembly results.
+
+### 2026-12-27 — CI defect CODE-001: invalid Compose weight import
+
+**Observed failure**
+- CI run #12 reached `:app:compileDebugKotlin`.
+- Kotlin compiler diagnostic: `MainActivity.kt:23:43 Cannot access 'val RowColumnParentData?.weight: Float': it is internal in file.`
+- The file explicitly imported `androidx.compose.foundation.layout.weight`. In this Compose API version, `weight` is provided through the `RowScope` / `ColumnScope` receiver and should not be imported as a top-level extension.
+
+**Correction committed**
+- Removed the invalid explicit `weight` import. Calls to `Modifier.weight(...)` remain inside the Column/Row content scopes.
+
+**Evidence**
+- Run #12 ID: `52080685135`, job ID `161036425219`.
+- SDK/AAR metadata checks passed and Kotlin compilation began; compilation then failed at the single recorded import diagnostic.
+
+**Next verification**
+- Re-run the complete CI job. Check for further Kotlin errors, lint findings, then debug APK assembly and artifact upload.
