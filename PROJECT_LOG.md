@@ -159,3 +159,17 @@ This file is the chronological source of truth for project work. Every meaningfu
 
 **Next verification**
 - Re-run the complete CI job. Check for further Kotlin errors, lint findings, then debug APK assembly and artifact upload.
+
+### 2026-12-27 — CI workflow validation follow-up
+
+**Observed**
+- After the API 37 source/config update, GitHub reported a workflow-level failure for runs #20 and #21 with no job records returned by the available GitHub Actions job endpoint.
+- The workflow step display name had an unquoted colon followed by a space (`platforms: API 36`). Although intended as plain text, this can be ambiguous in YAML scalar parsing and may cause the workflow definition to be rejected.
+
+**Preventive correction**
+- Simplified the step name to `Install Android SDK platforms API 36 and API 37` without the colon.
+- The actual command remains `sdkmanager "platforms;android-36" "platforms;android-37" "build-tools;36.0.0"`.
+
+**Verification status**
+- The workflow file has been corrected and committed.
+- The suspected YAML parsing cause is not yet confirmed; the next GitHub Actions run must show an actual job and reach the SDK/build steps before this is closed.
