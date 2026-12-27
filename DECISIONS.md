@@ -34,3 +34,10 @@ Status values: **Proposed**, **Accepted**, **Superseded**. Decisions are changed
 - **Status:** Accepted
 - **Decision:** Add GitHub Actions CI for reproducible builds. Start with an unsigned/debug verification build. Release signing is added only after secrets are configured; never put a keystore in Git.
 - **Reason:** A repeatable build and verifiable release process is required before APK delivery.
+
+## ADR-006 — Compile SDK and target SDK are deliberately independent
+- **Date:** 2026-12-27
+- **Status:** Accepted
+- **Decision:** Compile with Android API 37 because the resolved Compose UI libraries declare API 37 as their minimum compile API, but initially keep targetSdk at API 36.
+- **Reason:** The project is intended for Android 16 devices and should not opt into Android 17 target behavior without separate compatibility review and testing. Compile SDK selection does not alone opt into new target runtime behavior.
+- **Consequence:** CI installs platform 36 for Android 16 compatibility work and platform 37 for compiling dependencies. Before raising targetSdk, review official Android 17 behavior changes and test the complete app.
