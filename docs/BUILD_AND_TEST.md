@@ -4,7 +4,7 @@
 - JDK: 17
 - Android Gradle Plugin: 9.4.0
 - Gradle: 9.6.0
-- Android compile/target SDK: 36 (Android 16)
+- Android compile SDK: 37; target SDK: 36 (Android 16). CI installs both platforms 36 and 37.
 - Minimum SDK: 26
 - Google Gen AI Kotlin SDK: 2.7.0
 - Compose BOM: 2026.09.00
