@@ -240,3 +240,35 @@ This file is the chronological source of truth for project work. Every meaningfu
 - Final conclusion: PENDING. No artifact has yet been confirmed.
 
 This entry is intentionally marked pending until GitHub reports the job's final result.
+
+### 2026-12-27 — CI run #35: first successful debug APK build
+
+**Run result**
+- Run #35 ID: `52081632983`.
+- Job ID: `161039586016`.
+- Source commit: `96bc322339b0554a4c9d8783bec741177f995427`.
+- SDK setup, Android 16 platform/Build Tools, Gradle 9.6.0: PASS.
+- `:app:testDebugUnitTest` and `:app:lintDebug`: PASS.
+- `:app:assembleDebug`: PASS.
+- Debug APK artifact upload: PASS.
+- Workflow job final conclusion: SUCCESS.
+
+**Artifact evidence**
+- Artifact: `Gemini-Phone-Pilot-debug`.
+- GitHub artifact ID: `17965340394`.
+- Artifact ZIP size: 15,946,869 bytes; includes `app-debug.apk`.
+- Downloaded and inspected archive; extracted APK size: 16,469,986 bytes.
+- Local APK SHA-256: `7dc0f366e3c753ecc9a385e4f1b249d36fc87814fe3c86d0a42f037626f11c88`.
+- GitHub artifact expires: 2027-01-10 08:31 UTC.
+- APK is the **debug variant**, not a release-signed deliverable. No emulator or physical-device install/launch test has been performed.
+
+**Build-system improvements committed after run #35**
+- Added a CI step to run Android `apksigner verify --verbose --print-certs` on the APK.
+- Added generation of a SHA-256 checksum file.
+- Expanded the Actions artifact to include the APK, checksum, and JUnit XML test reports.
+- Workflow commit: `6cfdb4aa9482622baf3729bb8521adacb1404584`.
+- Run #36 verification pending; signature verification and checksum generation must not be claimed successful until that run passes.
+
+**Next milestone**
+- Run the signature/checksum/test-report enhanced workflow.
+- Device install and first-launch testing remain separate release gates.
