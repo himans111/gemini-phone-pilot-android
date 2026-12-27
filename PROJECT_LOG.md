@@ -98,3 +98,22 @@ This file is the chronological source of truth for project work. Every meaningfu
 3. Add meaningful unit tests for action safety and state handling.
 4. Implement Gemini Live session handling and secure short-lived token approach.
 5. Implement the user-consented accessibility/screen-capture subsystems in distinct, testable steps.
+
+### 2026-12-27 — CI defect CI-001: Android SDK setup action
+
+**Observed failure**
+- GitHub Actions run #2 failed before Gradle configuration or Kotlin compilation.
+- Failing step: `Set up Android SDK`.
+- Exact diagnostic: `sdkmanager tools` → `Failed to find package 'tools'`.
+- Root cause: the v3 setup action defaults to installing the obsolete SDK `tools` package. Google no longer serves this package, so the setup step exits before the build begins.
+
+**Correction committed**
+- Upgraded `android-actions/setup-android` from v3 to v4. The maintained v4 action no longer requests the removed `tools` package by default and installs platform-tools; Android platform 36 and Build Tools 36.0.0 remain installed by the following explicit sdkmanager step.
+
+**Evidence / reference**
+- Run #2 ID: `52080271770`, job ID `161035108135`, conclusion: failure at Android SDK setup.
+- Action maintainer's current README documents v4 and explains removal of the obsolete tools package: https://github.com/android-actions/setup-android
+
+**Next verification**
+- Confirm v4 setup succeeds.
+- Continue to Gradle setup, unit-test task, lint, and APK assembly.
