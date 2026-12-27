@@ -70,3 +70,7 @@ Accessibility, microphone, screen capture, and overlay capabilities will be opt-
 ## License
 
 No license has been selected yet. Until one is added, do not assume this repository grants general reuse rights.
+
+### Current build artifact
+
+The first debug APK was generated successfully by GitHub Actions run #35 (artifact ID `17965340394`). It is a debug build, not a release build, and has not yet been installed/launched on a physical phone. A later CI workflow commit adds `apksigner` verification and a checksum file; see `TEST_REPORT.md` for the exact verification status.
