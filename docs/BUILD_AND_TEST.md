@@ -48,3 +48,15 @@ This initial build adds a Gemini text chat, Hindi speech-to-text through the dev
 ## APK verification (CI hardening)
 
 The CI workflow now runs Android `apksigner verify --verbose --print-certs` against the assembled debug APK and writes a SHA-256 checksum file. It also uploads JUnit XML results with the APK. These additional checks should be treated as verified only after a workflow run shows all steps passed.
+
+### CI evidence status — 2026-12-27
+
+CI run #36 completed successfully:
+- 3 JUnit tests, 0 failures/errors.
+- Lint passed.
+- Debug APK assembled.
+- Android apksigner verification passed.
+- SHA-256 checksum generated and verified after download.
+- Artifact ID: `17965200642`.
+
+This does not constitute emulator or physical phone testing. See `TEST_REPORT.md`.
