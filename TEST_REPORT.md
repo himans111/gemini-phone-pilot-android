@@ -14,10 +14,10 @@ This report distinguishes code review, automated build, unit tests, emulator tes
 | Gemini Kotlin SDK adapter | IMPLEMENTED — API call not tested | Official SDK 2.7.0 dependency and adapter committed |
 | Speech input / TTS | IMPLEMENTED — device test pending | Android system speech intent and TTS committed |
 | GitHub Actions workflow | PASS — workflow triggered | Android CI run #2 |
-| Gradle/Kotlin compilation | NOT RUN in run #11 | CI run #11 passed setup but failed at AAR metadata before Kotlin compilation |
+| Gradle/Kotlin compilation | Failed in run #12 | Reached Kotlin compilation; CODE-001 invalid explicit Compose weight import fixed, retry pending |
 | Unit tests | NOT VERIFIED | No meaningful unit-test suite added yet |
-| Android lint | NOT RUN | CI run #11 failed before lint task execution |
-| Debug APK assembly | NOT RUN | CI run #11 failed before assemble task execution |
+| Android lint | NOT RUN | Run #12 stopped at Kotlin compile failure before lint |
+| Debug APK assembly | NOT RUN | Run #12 stopped at Kotlin compile failure before assemble |
 | APK artifact download/install | NOT RUN | Depends on successful CI artifact |
 | Gemini request with user's key | NOT RUN | User must provide API key locally inside the app |
 | Emulator / Android 16 physical-device test | NOT RUN | No device session available |
@@ -65,3 +65,5 @@ No APK may be described as "working" or "tested" until the relevant checks above
 | BASE-001 | 2026-12-27 | Android/Gradle project absent at repository baseline | Blocking | Resolved in source | Android project scaffold committed |
 | CI-001 | 2026-12-27 | Android SDK setup action requested removed `tools` package | Blocking CI | Fixed and setup verified | setup-android v4; run #11 passed setup |
 | CI-002 | 2026-12-27 | Compose 1.12.1 requires compileSdk API 37; app used 36 | Blocking CI | Fixed in source; retry pending | compileSdk 37; targetSdk remains 36; CI installs API 37 |
+
+| CODE-001 | 2026-12-27 | Explicit import of Compose weight scope extension blocked Kotlin compile | Blocking source compile | Fixed in source; retry pending | Removed import; CI run #12 compiler output confirms exact line/diagnostic |
