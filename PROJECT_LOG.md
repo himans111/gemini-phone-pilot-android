@@ -63,3 +63,38 @@ This file is the chronological source of truth for project work. Every meaningfu
 5. Keep this log and the test report current with each milestone.
 
 **Session status:** In progress; no APK produced yet.
+
+### 2026-12-27 — Session 001 continued: Initial Android source and CI
+
+**Actions completed**
+- Added Gradle project settings and pinned build dependencies/toolchain.
+- Added Android manifest, launcher activity, and platform theme.
+- Implemented the first Compose chat screen.
+- Added Android Keystore-backed encrypted-at-rest storage for the user-entered Gemini API key.
+- Integrated the official Google Gen AI Kotlin SDK for a first text-response flow.
+- Added Hindi speech input using Android's system speech-recognition intent.
+- Added optional text-to-speech playback for assistant messages.
+- Added GitHub Actions workflow for unit-test task, lint, debug APK assembly, and artifact upload.
+- Added local build/setup guide and updated repository README.
+
+**Important scope boundary**
+- The first app build currently provides Gemini text chat and speech input/output. It does not yet perform AccessibilityService actions, screen capture, Gemini Live continuous streaming, or background control. Those are separate milestones and must be implemented and tested before being advertised as available.
+
+**Build pipeline**
+- GitHub Actions run #2 was observed for commit `af42bfcf2d128bde56477a77c5751eebe8768b8c`.
+- Job setup, checkout, and JDK 17 setup completed successfully.
+- At the time of this log update, Android SDK setup was still in progress. Gradle compilation, lint, and APK assembly had not yet been reported as complete.
+
+**Verification status**
+- Source files committed to GitHub: PASS.
+- GitHub Actions workflow created: PASS.
+- Android build: IN PROGRESS (not yet verified).
+- Gemini API request: NOT TESTED (requires a user-owned API key).
+- Android 16 device tests: NOT RUN.
+
+**Next actions**
+1. Read the full Actions result and job logs; fix any compilation/lint failures.
+2. Confirm the debug APK artifact was actually produced.
+3. Add meaningful unit tests for action safety and state handling.
+4. Implement Gemini Live session handling and secure short-lived token approach.
+5. Implement the user-consented accessibility/screen-capture subsystems in distinct, testable steps.
