@@ -272,3 +272,18 @@ This entry is intentionally marked pending until GitHub reports the job's final 
 **Next milestone**
 - Run the signature/checksum/test-report enhanced workflow.
 - Device install and first-launch testing remain separate release gates.
+
+### 2026-12-27 — CI run #36: APK signature and evidence verification workflow
+
+**Workflow enhancement**
+- Added `apksigner verify --verbose --print-certs` after `assembleDebug`.
+- Added SHA-256 checksum generation for `app-debug.apk`.
+- Artifact now includes the APK, checksum file, and JUnit XML test reports.
+- Workflow commit: `6cfdb4aa9482622baf3729bb8521adacb1404584`.
+
+**Current run state**
+- Run #36: `52081944361`; job: `161040558325`.
+- SDK setup, Android 16 platform/Build Tools, preview SDK discovery, and Gradle setup: PASS.
+- Unit-test + lint step: IN PROGRESS at the time this entry was recorded.
+- APK assembly, signature verification, checksum generation, and upload: NOT YET REACHED.
+- Final conclusion: PENDING.
