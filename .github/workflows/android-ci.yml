@@ -56,10 +56,19 @@ jobs:
       - name: Assemble debug APK
         run: gradle --no-daemon :app:assembleDebug
 
-      - name: Upload debug APK
+      - name: Verify APK signature and generate checksum
+        run: |
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK_PATH"
+          (cd "$(dirname "$APK_PATH")" && sha256sum app-debug.apk > app-debug.apk.sha256)
+
+      - name: Upload debug APK and test evidence
         uses: actions/upload-artifact@v4
         with:
           name: Gemini-Phone-Pilot-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/app-debug.apk.sha256
+            app/build/test-results/testDebugUnitTest/**/*.xml
           if-no-files-found: error
           retention-days: 14
