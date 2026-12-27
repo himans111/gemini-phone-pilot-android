@@ -44,3 +44,7 @@ The app does not request a key through GitHub and no key is stored in source con
 
 ## Current milestone scope
 This initial build adds a Gemini text chat, Hindi speech-to-text through the device's speech-recognition interface, and optional text-to-speech playback. It does **not** yet perform screen reading, accessibility actions, background voice sessions, or Gemini Live streaming.
+
+## APK verification (CI hardening)
+
+The CI workflow now runs Android `apksigner verify --verbose --print-certs` against the assembled debug APK and writes a SHA-256 checksum file. It also uploads JUnit XML results with the APK. These additional checks should be treated as verified only after a workflow run shows all steps passed.
