@@ -33,8 +33,13 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android SDK platforms API 36 and API 37
-        run: sdkmanager "platforms;android-36" "platforms;android-37" "build-tools;36.0.0"
+      - name: Install Android 16 platform and Build Tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Discover Android 17 preview SDK package
+        run: |
+          echo "Available Android 17 preview package identifiers:"
+          sdkmanager --list --channel=3 | grep -Ei "CinnamonBun|android-37|platforms;android-" | tail -n 50 || true
 
       - name: Set up Gradle 9.6.0
         uses: gradle/actions/setup-gradle@v4
