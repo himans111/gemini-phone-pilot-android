@@ -119,3 +119,40 @@ No APK may be described as "working" or "tested" until the relevant checks above
 - APK assembly: NOT YET REACHED.
 - Artifact upload: NOT YET REACHED.
 - Final build status: PENDING. Do not claim the APK is available until the artifact is listed.
+
+## CI run #35 — successful debug APK build
+
+- Run ID: `52081632983`; job ID: `161039586016`.
+- Final job conclusion: **SUCCESS**.
+- Android SDK setup / Android 16 platform / Gradle 9.6.0: PASS.
+- Kotlin source compilation: PASS (compile task up-to-date/previously passed on the same source).
+- `:app:testDebugUnitTest`: PASS. In run #34 this task executed; in #35 Gradle restored the same successful test task output from cache.
+- `:app:lintDebug`: PASS.
+- `:app:assembleDebug`: PASS.
+- Artifact upload: PASS.
+
+### Artifact
+
+- Name: `Gemini-Phone-Pilot-debug`
+- Artifact ID: `17965340394`
+- ZIP size: 15,946,869 bytes.
+- Extracted APK size: 16,469,986 bytes.
+- APK SHA-256 (locally calculated): `7dc0f366e3c753ecc9a385e4f1b249d36fc87814fe3c86d0a42f037626f11c88`.
+- Retention expiry: 2027-01-10 08:31 UTC.
+- Variant: **debug**, not release-signed.
+- APK archive was downloaded and inspected; Android installation or first-launch has **not** been performed in an emulator or physical phone.
+
+### Additional CI verification
+
+Workflow commit `6cfdb4aa9482622baf3729bb8521adacb1404584` adds Android `apksigner verify`, SHA-256 file generation, and upload of JUnit XML test reports alongside the APK. The next run must verify these steps.
+
+## Current defects / limitations
+
+| ID | Item | Status |
+|---|---|---|
+| CI-005 | Duplicate META-INF/INDEX.LIST | Resolved by Gradle packaging exclude; APK build passed in #35 |
+| CI-006 | Duplicate META-INF/DEPENDENCIES | Resolved by Gradle packaging exclude; APK build passed in #35 |
+| TEST-001 | No unit test source at baseline | Addressed: three policy test methods added; test task passed |
+| RELEASE-001 | No release signing configuration | Open |
+| DEVICE-001 | No emulator/physical-device install and launch test | Open |
+| FEATURE-001 | Gemini Live streaming, AccessibilityService actions, MediaProjection and UI observation not yet implemented | Open |
