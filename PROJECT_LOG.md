@@ -117,3 +117,28 @@ This file is the chronological source of truth for project work. Every meaningfu
 **Next verification**
 - Confirm v4 setup succeeds.
 - Continue to Gradle setup, unit-test task, lint, and APK assembly.
+
+### 2026-12-27 — CI defect CI-002: Compose dependency compile SDK requirement
+
+**Observed failure**
+- CI run #11 passed Android SDK setup, Android 16 platform install, and Gradle 9.6.0 setup.
+- Gradle failed at `:app:checkDebugAarMetadata` before Kotlin compilation.
+- The resolved Compose 1.12.1 Android artifacts require compile SDK API 37 or later. The app module was set to compile against API 36.
+- This is a build configuration mismatch, not evidence of a source-code compile failure.
+
+**Correction committed**
+- Raised app `compileSdk` from 36 to 37.
+- Kept `targetSdk` at 36 deliberately. Compilation against a newer SDK does not itself opt the app into Android 17 target behavior. API/target behavior changes must be reviewed and tested separately before increasing targetSdk.
+- Updated CI to install both Android 16 (API 36) and Android 17 (API 37) platform packages. SDK Build Tools remain at 36.0.0, the default supported by AGP 9.4.0.
+- This supports the currently resolved Compose library metadata while preserving Android 16 runtime targeting.
+
+**Evidence**
+- Run #11 ID: `52080426281`, job ID `161035642418`.
+- Failure task: `:app:checkDebugAarMetadata`.
+- Diagnostic: Compose 1.12.1 artifacts require libraries/apps to compile against API 37 or later.
+- Official Android AGP 9.4 notes: API 37 supported, Gradle 9.6.0, SDK Build Tools 36.0.0, JDK 17.
+- Official Android 17 migration guidance: compile SDK and target SDK can be changed independently; compatibility and target-behavior migration are separate tasks.
+
+**Next verification**
+- Re-run CI to verify the SDK 37 package installs.
+- Then inspect Kotlin compilation, lint, and debug APK assembly results.
