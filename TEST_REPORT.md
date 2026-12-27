@@ -67,3 +67,10 @@ No APK may be described as "working" or "tested" until the relevant checks above
 | CI-002 | 2026-12-27 | Compose 1.12.1 requires compileSdk API 37; app used 36 | Blocking CI | Fixed in source; retry pending | compileSdk 37; targetSdk remains 36; CI installs API 37 |
 
 | CODE-001 | 2026-12-27 | Explicit import of Compose weight scope extension blocked Kotlin compile | Blocking source compile | Fixed in source; retry pending | Removed import; CI run #12 compiler output confirms exact line/diagnostic |
+
+## CI workflow validation follow-up
+
+- Runs #20 and #21 were reported as failures without job records in the available job listing.
+- Suspected workflow definition parsing issue: unquoted colon in a step's plain-text `name` scalar.
+- Simplified the step name and committed a corrected workflow.
+- Status: **RETEST PENDING**. Do not infer compilation or APK status from these workflow-level failures.
